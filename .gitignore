@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Model weights and data (never commit; use releases or download scripts)
+*.pt
+*.pth
+*.onnx
+*.safetensors
+data/
+outputs/
+
+# Video: demo clips are fetched by scripts/fetch_samples.sh, never committed
+*.mp4
+*.mov
+*.avi
+*.part
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Local tool settings
+.claude/
+
+# Camera configs written by `cleanscan-edge setup`: they hold camera passwords
+cameras/

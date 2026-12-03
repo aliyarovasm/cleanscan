@@ -1,0 +1,13 @@
+camera: Café kitchen
+zones:
+  - name: prep counter
+    kind: prep
+    polygon: [[0.25, 0.55], [1.0, 0.55], [1.0, 1.0], [0.25, 1.0]]
+rules:
+  persist_s: 2        # demo clips are 6-10 s long; the default for real cameras is 5 min
+  cooldown_s: 600
+  # The demo clips show no sink, so this rule is switched on explicitly and nobody has a
+  # recorded wash. On a real camera it runs once a hand-wash sink zone is set.
+  require_handwash_before_prep: true
+  check_head_covering: true
+  handwash_every_s: 1800   # kitchen policy: wash at least every 30 min during prep

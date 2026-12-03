@@ -1,0 +1,179 @@
+{
+  "bin": [
+    {
+      "test": "real bins, probe trained on simulated only",
+      "n": 74,
+      "positives": 19,
+      "zero_shot": {
+        "accuracy": 0.73,
+        "balanced_accuracy": 0.577,
+        "caught": "5/19",
+        "false_alarms": "6/55"
+      },
+      "probe": {
+        "accuracy": 0.622,
+        "balanced_accuracy": 0.59,
+        "caught": "10/19",
+        "false_alarms": "19/55"
+      }
+    },
+    {
+      "test": "real bins, 5-fold CV (simulated + 4/5 real)",
+      "n": 74,
+      "positives": 19,
+      "zero_shot": {
+        "accuracy": 0.73,
+        "balanced_accuracy": 0.577,
+        "caught": "5/19",
+        "false_alarms": "6/55"
+      },
+      "probe": {
+        "accuracy": 0.703,
+        "balanced_accuracy": 0.662,
+        "caught": "11/19",
+        "false_alarms": "14/55"
+      }
+    },
+    {
+      "test": "handheld recordings: full bins",
+      "n": 78,
+      "positives": 78,
+      "zero_shot": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "caught": "78/78",
+        "false_alarms": "0/0"
+      },
+      "probe": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "caught": "78/78",
+        "false_alarms": "0/0"
+      }
+    }
+  ],
+  "sink": [
+    {
+      "test": "Commons sinks, 5-fold CV",
+      "n": 44,
+      "positives": 11,
+      "zero_shot": {
+        "accuracy": 0.932,
+        "balanced_accuracy": 0.894,
+        "caught": "9/11",
+        "false_alarms": "1/33"
+      },
+      "probe": {
+        "accuracy": 0.909,
+        "balanced_accuracy": 0.879,
+        "caught": "9/11",
+        "false_alarms": "2/33"
+      }
+    },
+    {
+      "test": "handheld recordings: sink with food left (probe: Commons only)",
+      "n": 105,
+      "positives": 105,
+      "zero_shot": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "caught": "105/105",
+        "false_alarms": "0/0"
+      },
+      "probe": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "caught": "105/105",
+        "false_alarms": "0/0"
+      }
+    }
+  ],
+  "gloves": [
+    {
+      "test": "Commons close-ups of hands (zero-shot only)",
+      "n": 40,
+      "positives": 12,
+      "zero_shot": {
+        "accuracy": 0.825,
+        "balanced_accuracy": 0.804,
+        "caught": "9/12",
+        "false_alarms": "4/28"
+      }
+    }
+  ],
+  "head": [
+    {
+      "test": "demo CCTV head crops, leave-one-clip-out",
+      "n": 269,
+      "positives": 191,
+      "zero_shot": {
+        "accuracy": 0.855,
+        "balanced_accuracy": 0.894,
+        "caught": "153/191",
+        "false_alarms": "1/78"
+      },
+      "probe": {
+        "accuracy": 0.896,
+        "balanced_accuracy": 0.915,
+        "caught": "166/191",
+        "false_alarms": "3/78"
+      }
+    }
+  ],
+  "boards": {
+    "photos_with_board": 59,
+    "colour": {
+      "zero_shot": "54/59",
+      "zero_shot_coloured_boards": "7/9",
+      "dominant_pixels": "29/59",
+      "dominant_pixels_coloured_boards": "2/9",
+      "confusions": [
+        [
+          "white -> wood",
+          2
+        ],
+        [
+          "white -> red",
+          1
+        ],
+        [
+          "green -> wood",
+          1
+        ],
+        [
+          "blue -> yellow",
+          1
+        ]
+      ]
+    },
+    "food": {
+      "exact_food": "47/54",
+      "raw_or_ready_to_eat": "50/54",
+      "wrong_group": 0,
+      "read_as_empty": 4,
+      "empty_boards_recognised": "5/5",
+      "confusions": [
+        [
+          "vegetables -> empty",
+          3
+        ],
+        [
+          "raw_meat -> raw_poultry",
+          2
+        ],
+        [
+          "bread -> empty",
+          1
+        ],
+        [
+          "vegetables -> cooked",
+          1
+        ]
+      ]
+    },
+    "auto_mode_gate": {
+      "boards_recognised": "58/59",
+      "non_boards_rejected": "65/73"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Live test with `cleanscan-edge webcam`: every check is on, with short timers.
+# The whole picture starts as a food-prep zone. With no sink or bin zone, the
+# sink and bin checks look at the whole picture (point the camera at them).
+# On a fixed camera, mark them by dragging boxes on the live page instead.
+# Hand-wash rules start once a sink is marked on the live page; keep your hands in it
+# for 10 s to record a wash.
+camera: Webcam test
+zones:
+  - name: whole view
+    kind: prep
+    polygon: [[0, 0], [1, 0], [1, 1], [0, 1]]
+rules:
+  handwash_min_s: 10      # production default is 20 s
+  handwash_every_s: 60    # wash again within 1 min (a kitchen policy might be 30 min)
+  persist_s: 3            # a violation must last 3 s before an alert (production default is 5 min)
+  cooldown_s: 120         # the same alert repeats at most every 2 minutes
+  check_head_covering: true
+  check_gloves: true
+  check_sink_clear: true
+  sink_clear_max_s: 10    # production default is 5 minutes
+  check_bin_full: true
+  bin_full_persist_s: 5   # production default is 5 minutes
+  board_persist_s: 3      # production default is 10 s
+  check_boards: true      # learns each board colour's food on first use (outputs/webcam/board_colours.json)

@@ -1,0 +1,49 @@
+[project]
+name = "cleanscan-edge"
+version = "0.1.0"
+description = "CleanScan edge worker: AI hygiene monitoring for kitchen CCTV"
+license = "Apache-2.0"
+authors = [
+    { name = "Samira Aliyarova", email = "aliyarovasm@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.4",
+    "opencv-python-headless>=5.0.0.93",
+    "pillow>=13.0.0",
+    "pyyaml>=6.0.3",
+    "typer>=0.27.3",
+]
+
+[project.scripts]
+cleanscan-edge = "cleanscan_edge:main"
+
+[project.optional-dependencies]
+ml = [
+    "protobuf>=7.36.2",
+    "sentencepiece>=0.2.2",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "transformers>=5.22.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.3",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # line length is handled by the formatter
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

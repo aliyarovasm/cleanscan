@@ -1,0 +1,10 @@
+# Shared lint settings for scripts outside edge/ (edge/pyproject.toml has the same rules).
+line-length = 110
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[lint.isort]
+known-first-party = ["cleanscan_edge"]

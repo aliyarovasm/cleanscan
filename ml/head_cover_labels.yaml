@@ -1,0 +1,16 @@
+# Ground truth for the head-covering check on the demo clips, labelled by hand.
+# Keys are track IDs produced by the tracker at its default settings
+# (detector threshold 0.25, 5 fps), so they are reproducible with `make demo`.
+# covered = hairnet, cap or hat; bare = hair or scalp visible.
+kitchen_cafe_wide:
+  1: covered   # man in patterned cap (briefly, behind a colleague)
+  2: bare      # woman, hair in a bun
+  3: bare      # bald man, seen from behind
+  4: covered   # man in patterned cap
+kitchen_chefs_wide:
+  1: covered   # chef in a backwards cap
+  2: bare      # chef bent over the counter, dark hair
+kitchen_team_prep:
+  1: bare
+  2: bare
+  4: bare

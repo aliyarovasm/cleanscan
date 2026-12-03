@@ -1,0 +1,8 @@
+camera: Hand-wash sink
+zones:
+  - name: staff sink
+    kind: sink
+    polygon: [[0.0, 0.3], [0.75, 0.3], [0.75, 1.0], [0.0, 1.0]]
+rules:
+  handwash_min_s: 5   # shortened for an 8 s demo clip; production default is 20 s
+  check_sink_clear: true  # the sink stays clear in this clip, so the label shows "clear" and no alert fires

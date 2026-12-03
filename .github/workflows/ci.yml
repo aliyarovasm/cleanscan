@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  edge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+      - name: Install (without the ML extra, tests use a fake detector)
+        run: uv sync --project edge
+      - name: Lint
+        run: |
+          uv run --project edge ruff check edge ml scripts
+          uv run --project edge ruff format --check edge ml scripts
+      - name: Test
+        run: uv run --project edge pytest -q edge/tests

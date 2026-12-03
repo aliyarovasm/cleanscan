@@ -1,0 +1,14 @@
+# Quick test with your own camera or phone video: people checks. The whole
+# picture counts as a food-prep zone, so anyone in view must have a head
+# covering and gloves. Hand-washing is not checked: that needs a sink zone. For a
+# real kitchen, run `cleanscan-edge setup`, or `cleanscan-edge webcam` to mark zones live.
+camera: Home kitchen test
+zones:
+  - name: whole view
+    kind: prep
+    polygon: [[0, 0], [1, 0], [1, 1], [0, 1]]
+rules:
+  persist_s: 3          # a violation must last 3 s before an alert (production default is 5 min)
+  cooldown_s: 120       # the same alert repeats at most every 2 minutes
+  check_head_covering: true
+  check_gloves: true
